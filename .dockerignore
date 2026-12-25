@@ -1,0 +1,8 @@
+.git
+.gitignore
+.github
+.trae
+*.md
+*.sum
+# 仅 go.mod 和 go.sum 用于 builder layer 的 module download
+# 完整代码会单独 COPY

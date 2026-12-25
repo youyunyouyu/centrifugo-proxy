@@ -1,0 +1,59 @@
+# docker-compose.yml — local development setup for centrifugo-proxy.
+#
+# Starts:
+#   - NATS server (Core, no JetStream)
+#   - centrifugo-proxy with Admin + Metrics + gRPC
+#
+# Usage:
+#   docker compose up -d
+#   curl -s http://localhost:9001/healthz
+#   curl -s http://localhost:9090/metrics | head -20
+#   docker compose logs -f proxy
+
+services:
+  nats:
+    image: nats:latest
+    container_name: centrifugo-nats
+    command: ["--http_port", "8222", "--js"]
+    ports:
+      - "4222:4222"
+      - "8222:8222"
+    volumes:
+      - nats-data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8222/"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  proxy:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: centrifugo-proxy
+    depends_on:
+      nats:
+        condition: service_healthy
+    # Override image default config for local dev.
+    environment:
+      # Viper 不直接读 env，这里留作后续热加载/覆盖用。
+      CENTRIFUGO_PROXY_NATS_SERVERS: "nats://nats:4222"
+    command:
+      - serve
+      - --config
+      - /app/configs/config.example.yaml
+    ports:
+      - "9000:9000"  # gRPC Proxy
+      - "9001:9001"  # Admin HTTP
+      - "9090:9090"  # Prometheus Metrics
+    # 健康检查用 Admin /healthz 端点。distroless/static 有 wget。
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:9001/healthz"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+    restart: unless-stopped
+
+volumes:
+  nats-data:

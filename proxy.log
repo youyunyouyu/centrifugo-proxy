@@ -1,0 +1,31 @@
+﻿{"level":"info","time":"2026-12-16T16:46:37.943+0800","caller":"command/serve.go:34","message":"starting centrifugo-proxy","version":"dev","grpc_address":":9000"}
+{"level":"debug","time":"2026-12-16T16:46:37.969+0800","caller":"server/grpc.go:90","message":"registered default handler"}
+{"level":"info","time":"2026-12-16T16:46:37.971+0800","caller":"admin/server.go:86","message":"admin http server started","address":":9001"}
+{"level":"info","time":"2026-12-16T16:46:37.972+0800","caller":"command/serve.go:48","message":"gRPC server started","address":":9000"}
+{"level":"info","time":"2026-12-16T16:47:23.667+0800","caller":"server/service.go:46","message":"← Connect","client":"test-client-001","transport":"websocket","protocol":"v5"}
+{"level":"debug","time":"2026-12-16T16:47:23.667+0800","caller":"native/default.go:29","message":"default handler invoked","type":"connect","channel":"","user":"","client":"test-client-001"}
+{"level":"info","time":"2026-12-16T16:47:23.667+0800","caller":"server/service.go:56","message":"→ Connect OK"}
+{"level":"debug","time":"2026-12-16T16:47:23.667+0800","caller":"server/grpc.go:324","message":"grpc request","method":"/centrifugal.centrifugo.proxy.CentrifugoProxy/Connect","duration":0}
+{"level":"info","time":"2026-12-16T16:47:23.677+0800","caller":"server/service.go:74","message":"← Subscribe","channel":"$device:event","client":"test-client-001","user":"test-user"}
+{"level":"debug","time":"2026-12-16T16:47:23.677+0800","caller":"native/default.go:29","message":"default handler invoked","type":"subscribe","channel":"$device:event","user":"test-user","client":"test-client-001"}
+{"level":"info","time":"2026-12-16T16:47:23.677+0800","caller":"server/service.go:84","message":"→ Subscribe OK"}
+{"level":"debug","time":"2026-12-16T16:47:23.677+0800","caller":"server/grpc.go:324","message":"grpc request","method":"/centrifugal.centrifugo.proxy.CentrifugoProxy/Subscribe","duration":0}
+{"level":"info","time":"2026-12-16T16:47:23.678+0800","caller":"server/service.go:90","message":"← Publish","channel":"$device:event","client":"test-client-001","user":"test-user","data":"{\"from\":\"go-test\",\"ts\":12345}"}
+{"level":"debug","time":"2026-12-16T16:47:23.678+0800","caller":"native/default.go:29","message":"default handler invoked","type":"publish","channel":"$device:event","user":"test-user","client":"test-client-001"}
+{"level":"info","time":"2026-12-16T16:47:23.678+0800","caller":"server/service.go:101","message":"→ Publish OK"}
+{"level":"debug","time":"2026-12-16T16:47:23.678+0800","caller":"server/grpc.go:324","message":"grpc request","method":"/centrifugal.centrifugo.proxy.CentrifugoProxy/Publish","duration":0}
+{"level":"info","time":"2026-12-16T16:52:24.908+0800","caller":"server/service.go:90","message":"← Publish","channel":"$device:event","client":"01701ad6-5f3d-4a24-bb92-a1df4056e20f","user":"html","data":"\"{\\\"from\\\":\\\"node-test-1\\\",\\\"ts\\\":1797411144904}\""}
+{"level":"debug","time":"2026-12-16T16:52:24.908+0800","caller":"native/default.go:29","message":"default handler invoked","type":"publish","channel":"$device:event","user":"html","client":"01701ad6-5f3d-4a24-bb92-a1df4056e20f"}
+{"level":"info","time":"2026-12-16T16:52:24.908+0800","caller":"server/service.go:101","message":"→ Publish OK"}
+{"level":"debug","time":"2026-12-16T16:52:24.908+0800","caller":"server/grpc.go:324","message":"grpc request","method":"/centrifugal.centrifugo.proxy.CentrifugoProxy/Publish","duration":0}
+{"level":"info","time":"2026-12-16T16:52:24.911+0800","caller":"server/service.go:90","message":"← Publish","channel":"$device:event","client":"01701ad6-5f3d-4a24-bb92-a1df4056e20f","user":"html","data":"\"{\\\"from\\\":\\\"node-test-2\\\",\\\"msg\\\":\\\"链路已调通 ✅\\\",\\\"ts\\\":1797411144910}\""}
+{"level":"debug","time":"2026-12-16T16:52:24.911+0800","caller":"native/default.go:29","message":"default handler invoked","type":"publish","channel":"$device:event","user":"html","client":"01701ad6-5f3d-4a24-bb92-a1df4056e20f"}
+{"level":"info","time":"2026-12-16T16:52:24.911+0800","caller":"server/service.go:101","message":"→ Publish OK"}
+{"level":"debug","time":"2026-12-16T16:52:24.911+0800","caller":"server/grpc.go:324","message":"grpc request","method":"/centrifugal.centrifugo.proxy.CentrifugoProxy/Publish","duration":0}
+go : exit status 1
+所在位置 行:15 字符: 2280
++ ... un\centrifugo-proxy; go run ./cmd/centrifugo-proxy serve 2>&1 | Tee-O ...
++                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (exit status 1:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

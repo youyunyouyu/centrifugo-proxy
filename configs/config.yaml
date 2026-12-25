@@ -1,0 +1,81 @@
+# centrifugo-proxy 开发测试配置
+
+service:
+  name: centrifugo-proxy
+  version: dev
+  graceful_shutdown_timeout: 5s
+
+grpc:
+  address: ":9000"
+  max_recv_msg_size_mb: 32
+  max_send_msg_size_mb: 32
+
+admin:
+  enabled: true
+  address: ":9001"
+  # 开发阶段放开 CORS，便于本地 WebUI（vite dev server）直连 Admin API
+  cors:
+    allowed_origins:
+      - "*"
+
+observability:
+  log_level: debug
+  metrics_enabled: false
+  metrics_address: ":9090"
+
+# proxy handler 路由 —— 开发阶段全部走 default handler（瞬间 return AcceptOK）
+# 有 NATS 时再切回 nats_publish / nats_map_publish / nats_map_remove
+proxy:
+  handlers:
+    connect:
+      mode: native
+      handler: default
+    refresh:
+      mode: native
+      handler: default
+    subscribe:
+      mode: native
+      handler: nats_subscribe
+    publish:
+      mode: native
+      handler: nats_publish
+    rpc:
+      mode: native
+      handler: default
+    sub_refresh:
+      mode: native
+      handler: default
+    map_publish:
+      mode: native
+      handler: default
+    map_remove:
+      mode: native
+      handler: default
+    notify_cache_empty:
+      mode: native
+      handler: default
+    notify_channel_state:
+      mode: native
+      handler: default
+    shared_poll_refresh:
+      mode: native
+      handler: default
+
+# NATS 开发阶段关闭 —— 没有 NATS 服务器
+nats:
+  enabled: true
+  servers:
+    - nats://localhost:4222
+  connection:
+    name: centrifugo-proxy
+    timeout: 5s
+    reconnect_wait: 2s
+    max_reconnects: -1
+  publish:
+    mode: core
+    timeout: 2s
+    failure_policy: reject
+  routes: []
+  routing:
+    max_fanout: 10
+    dedupe: true
